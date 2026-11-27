@@ -1,0 +1,28 @@
+﻿switch d9a4e0ed-21b9-4dfd-b23f-af845c13c5e9 (ls-b)
+    port b2
+        addresses: ["00:00:00:00:02:11 10.10.2.11"]
+    port b1
+        addresses: ["00:00:00:00:02:10 10.10.2.10"]
+switch 0bcedc4d-ddcd-437e-9ae3-a8f7a54698fc (ls-a)
+    port a1
+        addresses: ["00:00:00:00:01:10 10.10.1.10"]
+    port a2
+        addresses: ["00:00:00:00:01:11 10.10.1.11"]
+    port lsp-a-router
+        type: router
+        addresses: ["00:00:00:aa:01:01"]
+        router-port: lrp-a
+switch dc35e5fa-0d84-4131-b391-d6106da92b21 (ls-a2)
+    port lsp-a2-router
+        type: router
+        addresses: ["00:00:00:aa:03:01"]
+        router-port: lrp-a2
+    port a3
+        addresses: ["00:00:00:00:03:10 10.10.3.10"]
+router 46f85ef5-fa38-4c96-b7b1-bd76fc031332 (lr-a)
+    port lrp-a
+        mac: "00:00:00:aa:01:01"
+        networks: ["10.10.1.1/24"]
+    port lrp-a2
+        mac: "00:00:00:aa:03:01"
+        networks: ["10.10.3.1/24"]

@@ -1,0 +1,1 @@
+﻿  to-lport   100 (ip4 && tcp && tcp.dst == 8080) drop
