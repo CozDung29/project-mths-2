@@ -45,12 +45,12 @@ flowchart TB
         A2["A2 (ns-a2 @ ovn2)<br/>10.10.1.11 | 00:00:00:00:01:11<br/>gw 10.10.1.1"]
         A3["A3 (ns-a3 @ ovn2)<br/>10.10.3.10 | 00:00:00:00:03:10<br/>gw 10.10.3.1"]
 
-        LRA -- "lrp-a (10.10.1.1/24)<br/>00:00:00:aa:01:01" ---|"lsp-a-router"| LSA
-        LRA -- "lrp-a2 (10.10.3.1/24)<br/>00:00:00:aa:03:01" ---|"lsp-a2-router"| LSA2
+        LRA -- "lrp-a (10.10.1.1/24)<br/>00:00:00:aa:01:01 <-> lsp-a-router" --- LSA
+        LRA -- "lrp-a2 (10.10.3.1/24)<br/>00:00:00:aa:03:01 <-> lsp-a2-router" --- LSA2
 
-        LSA ---|"port a1"| A1
-        LSA ---|"port a2"| A2
-        LSA2 ---|"port a3"| A3
+        LSA -- "port a1" --- A1
+        LSA -- "port a2" --- A2
+        LSA2 -- "port a3" --- A3
     end
 
     subgraph TenantB["Tenant B (L2 Isolated - Không nối lr-a)"]
@@ -58,8 +58,8 @@ flowchart TB
         B1["B1 (ns-b1 @ ovn1)<br/>10.10.2.10 | 00:00:00:00:02:10"]
         B2["B2 (ns-b2 @ ovn2)<br/>10.10.2.11 | 00:00:00:00:02:11"]
 
-        LSB ---|"port b1"| B1
-        LSB ---|"port b2"| B2
+        LSB -- "port b1" --- B1
+        LSB -- "port b2" --- B2
     end
 ```
 
